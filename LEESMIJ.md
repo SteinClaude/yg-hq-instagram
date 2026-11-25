@@ -5,13 +5,23 @@ Sinds 9 november 2026 is het Instagram-account @ygdigital.nl van **YG Digital HQ
 Deze map is de eigen automaat van het account. De techniek komt uit `yg-instagram` (Manon), die daar sinds
 september werkt; hier staat alleen wat @ygdigital.nl nodig heeft.
 
-Het account is het Nederlandstalige account van het bedrijf: zie het merkplan in `yg-digital HQ/concept/merkplan-2026-11-09.md`.
+Sinds 25 november 2026 is het account **Engelstalig, zoals de site** (besluit Andries, wo 25 nov: *"Engels, zoals de site"*);
+het merkplan van 9 nov (`yg-digital HQ/concept/merkplan-2026-11-09.md`) noemde nog Nederlands. Het concept voor de
+eerste reeks (EN01 t/m EN09) staat in `yg-digital HQ/concept/instagram-2026-11-25/` en komt pas hierheen na
+"pakket OK" per bericht.
+
+**Stand 25 nov:** de sleutel van 9 nov wordt sinds 13 nov geweigerd (code 190). De automaat staat stil tot er een
+nieuwe sleutel is (stap 2 tot en met 4 hieronder). Via deze map is nog nooit iets geplaatst.
 
 ## Hoe het werkt
 
 Elk uur kijkt GitHub Actions in `planning.json` wat er aan de beurt is, plaatst dat via de Instagram API
 (`graph.instagram.com`, Instagram-login) en schrijft het weg in `gedaan.json`, zodat niets twee keer gebeurt.
 Je computer mag uit. Kosten: geen (Meta rekent niets, Actions is gratis voor openbare mappen).
+
+Let op: GitHub houdt het uurschema niet strak aan. Van 23 tot 25 nov draaide de automaat maar een paar keer per dag.
+Alles wat bij een run aan de beurt is, gaat in die ene run uit, in de volgorde van de planning (tot 18 uur te laat).
+Moet iets op een vast moment uit: *Actions → Plaatsen op Instagram (@ygdigital.nl) → Run workflow*.
 
 | | |
 |---|---|
@@ -22,7 +32,7 @@ Je computer mag uit. Kosten: geen (Meta rekent niets, Actions is gratis voor ope
 | `sleutel.json` | Vingerafdruk en datum van de sleutel, om op tijd te waarschuwen (verschijnt na de eerste run). |
 | `src/plaatsen.cjs` | Het script dat het werk doet. |
 | `src/instagram.cjs` | De koppeling met Instagram. |
-| `gereedschap/plan-carrousel.cjs` | Zet één goedgekeurde carrousel uit een pakket in de planning. |
+| `gereedschap/plan-carrousel.cjs` | Zet één goedgekeurde carrousel uit een pakket in de planning. Codes als EN01; `--taal=en` (standaard) zet de platen in `beeld/berichten/en/`. Eerst met `--proef`. |
 | `gereedschap/controleer.cjs` | Toetst of sleutel en accountnummer werken. |
 | `gereedschap/vernieuw-token.cjs` | Elke twee maanden: vernieuwt de sleutel. |
 
@@ -30,11 +40,13 @@ De map is **openbaar**, want Instagram haalt de platen op van een openbaar adres
 
 ## Eenmalig instellen (Andries, ongeveer 15 minuten)
 
-1. **Map op GitHub.** `SteinClaude/yg-hq-instagram`, openbaar. (Claude maakt hem aan na je go.)
+1. **Map op GitHub.** `SteinClaude/yg-hq-instagram`, openbaar. (Gedaan 9 nov.)
 2. **Nieuwe sleutel voor @ygdigital.nl.** In de bestaande Meta-app *YG Digital plaatser* (ontwikkelmodus;
    @ygdigital.nl heeft daar al de rol Instagram Tester): *Instagram* → *API setup with Instagram login* →
    bij @ygdigital.nl **Generate token**. Kopieer de sleutel en het accountnummer (Instagram user ID).
-   De oude sleutel (in yg-instagram) is van 16 september en verloopt rond 15 november.
+   De sleutel van 9 november wordt sinds 13 november geweigerd; dan dus opnieuw **Generate token** (staat het account
+   er niet meer bij: *Add account*). Het accountnummer blijft meestal hetzelfde; dan hoeft alleen `IG_TOKEN` opnieuw.
+   Plak de sleutel alleen in GitHub, nergens anders.
 3. **Twee geheimen zetten** in deze map op GitHub: *Settings → Secrets and variables → Actions → New repository secret*:
    - `IG_TOKEN`: de sleutel
    - `IG_USER_ID`: het accountnummer
