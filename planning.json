@@ -1,3 +1,157 @@
 {
- "items": []
+  "items": [
+    {
+      "id": "2026-11-29-bericht-l01",
+      "datum": "2026-11-29",
+      "tijd": "17:30",
+      "soort": "bericht",
+      "taal": "en",
+      "beeld": [
+        "berichten/en/L01-1.jpg"
+      ],
+      "titel": "Bericht L01: Every door leads somewhere.",
+      "tekst": "Every door leads somewhere.\n\nWe are YG Digital. YG stands for Your Gateway.\n\n#YGDigital",
+      "alt": [
+        "Dark double doors open onto a quiet room with a sofa and a wall lamp in warm light. Text: Every door leads somewhere."
+      ],
+      "inhaaluren": 18,
+      "eenmalig": true
+    },
+    {
+      "id": "2026-11-29-bericht-l02",
+      "datum": "2026-11-29",
+      "tijd": "17:31",
+      "soort": "bericht",
+      "taal": "en",
+      "beeld": [
+        "berichten/en/L02-1.jpg"
+      ],
+      "titel": "Bericht L02: One company. Many doors.",
+      "tekst": "One company. Many doors.\n\nWebsites and media today; software and a shop in the making.\n\n#YGDigital",
+      "alt": [
+        "Dark serif text on ivory: One company. Many doors."
+      ],
+      "inhaaluren": 18,
+      "eenmalig": true
+    },
+    {
+      "id": "2026-11-29-bericht-l03",
+      "datum": "2026-11-29",
+      "tijd": "17:32",
+      "soort": "bericht",
+      "taal": "en",
+      "beeld": [
+        "berichten/en/L03-1.jpg"
+      ],
+      "titel": "Bericht L03: Built in-house. Built with care.",
+      "tekst": "Built in-house. Built with care.\n\nNearly everything we make, we build ourselves, in Alkmaar, the Netherlands.\n\n#YGDigital #Alkmaar",
+      "alt": [
+        "Dark double doors open onto a workshop with a wooden workbench and tools in warm light. Text: Built in-house. Built with care."
+      ],
+      "inhaaluren": 18,
+      "eenmalig": true
+    },
+    {
+      "id": "2026-11-29-bericht-l04",
+      "datum": "2026-11-29",
+      "tijd": "17:33",
+      "soort": "bericht",
+      "taal": "en",
+      "beeld": [
+        "berichten/en/L04-1.jpg"
+      ],
+      "titel": "Bericht L04: See it first, then decide.",
+      "tekst": "See it first, then decide.\n\nYou see what you get and what it costs up front. Nothing goes ahead until you say yes.\n\n#YGDigital",
+      "alt": [
+        "Ivory serif text on a dark background with a warm glow: See it first, then decide."
+      ],
+      "inhaaluren": 18,
+      "eenmalig": true
+    },
+    {
+      "id": "2026-11-29-bericht-l05",
+      "datum": "2026-11-29",
+      "tijd": "17:34",
+      "soort": "bericht",
+      "taal": "en",
+      "beeld": [
+        "berichten/en/L05-1.jpg"
+      ],
+      "titel": "Bericht L05: The front door to your business.",
+      "tekst": "The front door to your business.\n\nA website is where your clients walk in. We design and build yours: YG Launch.\n\nyg-digital.nl (link in bio)\n\n#YGDigital #YGLaunch",
+      "alt": [
+        "A website drawn in gold lines, glowing between open dark doors. Text: The front door to your business."
+      ],
+      "inhaaluren": 18,
+      "eenmalig": true
+    },
+    {
+      "id": "2026-11-29-bericht-l06",
+      "datum": "2026-11-29",
+      "tijd": "17:35",
+      "soort": "bericht",
+      "taal": "en",
+      "beeld": [
+        "berichten/en/L06-1.jpg"
+      ],
+      "titel": "Bericht L06: Work you notice.",
+      "tekst": "Work you notice.\n\nWe build what saves you time or brings you clients. And we explain it in plain language.\n\n#YGDigital",
+      "alt": [
+        "Dark serif text on ivory: Work you notice."
+      ],
+      "inhaaluren": 18,
+      "eenmalig": true
+    },
+    {
+      "id": "2026-11-29-bericht-l07",
+      "datum": "2026-11-29",
+      "tijd": "17:36",
+      "soort": "bericht",
+      "taal": "en",
+      "beeld": [
+        "berichten/en/L07-1.jpg"
+      ],
+      "titel": "Bericht L07: Every door starts with a conversation.",
+      "tekst": "Every door starts with a conversation.\n\nTell us what you have in mind at yg-digital.nl (link in bio).\n\n#YGDigital",
+      "alt": [
+        "Dark double doors open onto two cream armchairs and a small table in warm light. Text: It starts with a conversation."
+      ],
+      "inhaaluren": 18,
+      "eenmalig": true
+    },
+    {
+      "id": "2026-11-29-bericht-l08",
+      "datum": "2026-11-29",
+      "tijd": "17:37",
+      "soort": "bericht",
+      "taal": "en",
+      "beeld": [
+        "berichten/en/L08-1.jpg"
+      ],
+      "titel": "Bericht L08: More and more of life happens online. We want to be the gate",
+      "tekst": "More and more of life happens online. We want to be the gateway to it, and we open it one door at a time.\n\n#YGDigital",
+      "alt": [
+        "Dark serif text on gold: One door at a time."
+      ],
+      "inhaaluren": 18,
+      "eenmalig": true
+    },
+    {
+      "id": "2026-11-29-bericht-l09",
+      "datum": "2026-11-29",
+      "tijd": "17:38",
+      "soort": "bericht",
+      "taal": "en",
+      "beeld": [
+        "berichten/en/L09-1.jpg"
+      ],
+      "titel": "Bericht L09: Your Gateway to digital living.",
+      "tekst": "Your Gateway to digital living.\n\nYG Digital builds websites, runs its own channels, and is developing software and a shop. One company, many doors.\n\nyg-digital.nl (link in bio)\n\n#YGDigital",
+      "alt": [
+        "A gold coin with a double door ajar, Y on one door and G on the other, above the words: Your Gateway to digital living."
+      ],
+      "inhaaluren": 18,
+      "eenmalig": true
+    }
+  ]
 }
