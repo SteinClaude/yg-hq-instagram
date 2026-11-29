@@ -1,4 +1,5 @@
-// Zet één goedgekeurde carrousel uit een plaatsingspakket in de planning (nieuwe contentlijn, vanaf 30 sep 2026).
+// Zet één goedgekeurd bericht uit een plaatsingspakket in de planning: een carrousel (2 tot 10 platen) of,
+// sinds 29 nov 2026, een los beeld (1 plaat). (Nieuwe contentlijn, vanaf 30 sep 2026.)
 //
 //   node gereedschap/plan-carrousel.cjs <pakketmap> <datum> <tijd> <code> [--taal=en|nl] [--proef]
 //   bv. node gereedschap/plan-carrousel.cjs pakketten/EN01 2026-12-01 12:00 EN01 --proef
@@ -6,7 +7,7 @@
 // Sinds 25 nov 2026 is @ygdigital.nl Engelstalig (besluit Andries): --taal staat standaard op en, de platen
 // gaan naar beeld/berichten/en/ en de codes mogen één tot drie hoofdletters hebben (EN01, maar ook K02).
 //
-// Het pakket bevat <iets>-1.jpg ... <iets>-N.jpg (2 tot 10 platen, JPEG 1080 x 1350), bijschrift.txt en
+// Het pakket bevat <iets>-1.jpg ... <iets>-N.jpg (1 tot 10 platen, JPEG 1080 x 1350), bijschrift.txt en
 // beeldbeschrijvingen.txt (per plaat een blok "1. Kop" + beschrijving, gescheiden door een lege regel).
 // Sinds 14 okt 2026 mag een plaat vanaf nummer 2 ook een video zijn (<iets>-2.mp4): MP4, H.264 + AAC,
 // precies 1080 x 1350 (Instagram snijdt alle platen naar de verhouding van plaat 1, dus 9:16 gaat kapot),
@@ -68,7 +69,7 @@ const MAP_BEELD = `berichten/${TAAL}`;
   // platen: bestanden die eindigen op -<nummer>.jpg of -<nummer>.mp4, op nummer gesorteerd
   const platen = fs.readdirSync(map).map(f => { const m = f.match(/-(\d+)\.(jpe?g|mp4)$/i); return { f, n: m ? +m[1] : 0, video: !!m && /mp4/i.test(m[2]) }; })
     .filter(p => p.n).sort((a, b) => a.n - b.n);
-  if (platen.length < 2 || platen.length > 10) stop(`een carrousel heeft 2 tot 10 platen nodig, gevonden: ${platen.length}`);
+  if (platen.length < 1 || platen.length > 10) stop(`een bericht heeft 1 tot 10 platen nodig, gevonden: ${platen.length}`);
   platen.forEach((p, i) => { if (p.n !== i + 1) stop(`nummering loopt niet door: ${p.f}`); });
   if (platen[0].video) stop('plaat 1 moet een foto zijn (die bepaalt de verhouding en de rastertegel); zet de video op plaat 2 of later');
   const beeld = [];
@@ -103,7 +104,7 @@ const MAP_BEELD = `berichten/${TAAL}`;
     alt.forEach((a, i) => { if (a.length > 1000) stop(`alt-tekst ${i + 1} is ${a.length} tekens (max 1000)`); });
   } else console.log('let op: geen beeldbeschrijvingen.txt, dus geen alt-teksten');
 
-  const item = { id, datum, tijd, soort: 'bericht', taal: TAAL, beeld, titel: `Carrousel ${code}: ${tekst.split('\n')[0].slice(0, 60)}`,
+  const item = { id, datum, tijd, soort: 'bericht', taal: TAAL, beeld, titel: `${platen.length > 1 ? 'Carrousel' : 'Bericht'} ${code}: ${tekst.split('\n')[0].slice(0, 60)}`,
     tekst, alt, inhaaluren: 18, eenmalig: true };
   console.log(`\nitem ${id} op ${datum} ${tijd}: ${beeld.length} platen, bijschrift ${tekst.length} tekens en ${tags} hashtags, alt-teksten ${alt.map(a => a.length).join('/') || 'geen'}`);
   console.log('\nBIJSCHRIFT:\n' + tekst);
