@@ -248,7 +248,7 @@ async function plaatsAlles(items, gedaan, nu) {
       } else if (urls.length > 1) {
         mediaId = await IG.plaatsCarrousel(IG_ID, TOKEN, urls, item.tekst || '', item.alt || []);
       } else {
-        mediaId = await IG.plaatsFoto(IG_ID, TOKEN, urls[0], item.tekst || '');
+        mediaId = await IG.plaatsFoto(IG_ID, TOKEN, urls[0], item.tekst || '', (item.alt || [])[0]);
       }
       console.log(groen(`   geplaatst (${mediaId})`));
       gedaan.items.push({ id: item.id, wanneer: `${nu.datum} ${nu.tijd}`, resultaat: 'geplaatst', mediaId, ...extra });

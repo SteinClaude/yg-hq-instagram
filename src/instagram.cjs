@@ -61,8 +61,19 @@ async function publiceer(igId, token, containerId) {
 
 // --- de drie soorten die wij plaatsen ---------------------------------------
 
-async function plaatsFoto(igId, token, beeldUrl, bijschrift) {
-  const c = await maakContainer(igId, token, { image_url: beeldUrl, caption: bijschrift });
+// alt: optioneel, een alternatieve tekst (alt_text, tot 1000 tekens). Weigert Instagram die, dan gaat de foto
+// zonder alt-tekst mee in plaats van dat het bericht mislukt (zelfde afspraak als bij een carrousel).
+async function plaatsFoto(igId, token, beeldUrl, bijschrift, alt) {
+  const tekst = alt ? String(alt).slice(0, 1000) : undefined;
+  let c;
+  try {
+    c = await maakContainer(igId, token, { image_url: beeldUrl, caption: bijschrift, alt_text: tekst });
+    if (tekst) console.log('   alt-tekst meegegeven');
+  } catch (fout) {
+    if (!tekst) throw fout;
+    console.log(`   alt-tekst niet geaccepteerd (${fout.message}); zonder alt-tekst opnieuw`);
+    c = await maakContainer(igId, token, { image_url: beeldUrl, caption: bijschrift });
+  }
   await wachtTotKlaar(c, token);
   return publiceer(igId, token, c);
 }
