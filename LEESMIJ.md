@@ -10,8 +10,8 @@ het merkplan van 9 nov (`yg-digital HQ/concept/merkplan-2026-11-09.md`) noemde n
 eerste reeks (EN01 t/m EN09) staat in `yg-digital HQ/concept/instagram-2026-11-25/` en komt pas hierheen na
 "pakket OK" per bericht.
 
-**Stand 25 nov:** de sleutel van 9 nov wordt sinds 13 nov geweigerd (code 190). De automaat staat stil tot er een
-nieuwe sleutel is (stap 2 tot en met 4 hieronder). Via deze map is nog nooit iets geplaatst.
+**Stand 29 nov:** de sleutel werkt weer sinds 28 nov (Andries zette een nieuwe; geldig tot rond 27 jan 2027). Op zo 29 nov 2026
+plaatste de automaat de eerste reeks, negen losse beelden L01 t/m L09 (pakket OK Andries, zie de commit van 29 nov).
 
 ## Hoe het werkt
 
