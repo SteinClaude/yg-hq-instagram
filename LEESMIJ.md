@@ -33,8 +33,14 @@ Moet iets op een vast moment uit: *Actions → Plaatsen op Instagram (@ygdigital
 | `src/plaatsen.cjs` | Het script dat het werk doet. |
 | `src/instagram.cjs` | De koppeling met Instagram. |
 | `gereedschap/plan-carrousel.cjs` | Zet één goedgekeurde carrousel uit een pakket in de planning. Codes als EN01; `--taal=en` (standaard) zet de platen in `beeld/berichten/en/`. Eerst met `--proef`. |
+| `gereedschap/plan-reel.cjs` | Zet één goedgekeurde video (reel, 9:16) met omslag en bijschrift in de planning. Eerst met `--proef`. |
 | `gereedschap/controleer.cjs` | Toetst of sleutel en accountnummer werken. |
 | `gereedschap/vernieuw-token.cjs` | Elke twee maanden: vernieuwt de sleutel. |
+
+**Video's (reels).** Er is nog geen video door de automaat gegaan (stand 30 nov 2026). De eerste keer daarom: na de push eerst de
+proefstand, *Run workflow* met het adres van de video in het veld `proefvideo` (en de omslag in `proefomslag`). Instagram haalt de
+video dan op en zet hem om, maar er wordt niets geplaatst. Pas als dat goed gaat de echte run, met lege velden. Een video komt altijd
+ook in het raster van het profiel; de automaat zet er geen muziek onder en geeft geen beeldbeschrijving mee.
 
 De map is **openbaar**, want Instagram haalt de platen op van een openbaar adres. De sleutel staat in GitHub Secrets en nooit in de bestanden.
 
