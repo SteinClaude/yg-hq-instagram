@@ -1,3 +1,9 @@
 node_modules/
 waarschuwing.txt
 pakketten/*/bron/render/
+
+# C35 regel 2 (besluit Andries wo 2 dec 2026): geheimen nooit in git
+.env
+.env.*
+*.pem
+*.key
